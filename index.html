@@ -81,7 +81,31 @@ const rounds=[
 ];
 let a="",b="",i=0,turn=0,answers=[],scores=[0,0],names=["Dami","Anne"];
 const $=id=>document.getElementById(id);
-async function getSignedIn(){
+let roomCheckTimer;
+
+async function showWaitingRoom(){
+  const msg=$("roomMessage");
+
+  async function checkRoom(){
+    const {data,error}=await supabaseClient.rpc("get_my_room");
+
+    if(error){
+      msg.textContent=error.message;
+      return;
+    }
+
+    const players=data.players||[];
+
+    msg.textContent="ROOM: "+data.room_code+
+      "\nPlayers connected: "+players.join(" and ")+
+      "\n"+(players.length===2?"Both players are ready!":"Waiting for the second player...");
+  }
+
+  await checkRoom();
+  clearInterval(roomCheckTimer);
+  roomCheckTimer=setInterval(checkRoom,3000);
+}
+  async function getSignedIn(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error) throw error;
   if(!data.session){
