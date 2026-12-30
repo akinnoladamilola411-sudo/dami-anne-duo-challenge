@@ -67,7 +67,47 @@ const rounds=[
 ];
 let a="",b="",i=0,turn=0,answers=[],scores=[0,0],names=["Dami","Anne"];
 const $=id=>document.getElementById(id);
-function show(id){["home","game","reveal","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+async function getSignedIn(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error) throw error;
+  if(!data.session){
+    const {error}=await supabaseClient.auth.signInAnonymously();
+    if(error) throw error;
+  }
+}
+
+async function createRoom(){
+  const msg=$("roomMessage");
+  try{
+    msg.textContent="Creating room...";
+    await getSignedIn();
+    const name=$("playerName").value.trim()||"Dami";
+    const {data,error}=await supabaseClient.rpc("create_game_room",{p_player_name:name});
+    if(error) throw error;
+    msg.textContent="Your room code is: "+data.room_code;
+  }catch(error){
+    msg.textContent=error.message;
+  }
+}
+
+async function joinRoom(){
+  const msg=$("roomMessage");
+  try{
+    msg.textContent="Joining room...";
+    await getSignedIn();
+    const name=$("playerName").value.trim()||"Anne";
+    const code=$("roomCode").value.trim();
+    const {data,error}=await supabaseClient.rpc("join_game_room",{
+      p_room_code:code,
+      p_player_name:name
+    });
+    if(error) throw error;
+    msg.textContent="Joined successfully! Room: "+code.toUpperCase();
+  }catch(error){
+    msg.textContent=error.message;
+  }
+}
+  function show(id){["home","game","reveal","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function start(){names=[$("p1").value.trim()||"Dami",$("p2").value.trim()||"Anne"];show("game");render()}
 function render(){
 $("score1").textContent=names[0]+": "+scores[0];$("score2").textContent=names[1]+": "+scores[1];$("round").textContent=`Round ${i+1} / ${rounds.length}`;
