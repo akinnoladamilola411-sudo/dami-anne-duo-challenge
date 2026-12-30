@@ -122,7 +122,7 @@ async function createRoom(){
     const name=$("playerName").value.trim()||"Dami";
     const {data,error}=await supabaseClient.rpc("create_game_room",{p_player_name:name});
     if(error) throw error;
-    msg.textContent="Your room code is: "+data.room_code;
+await showWaitingRoom();
   }catch(error){
     msg.textContent=error.message;
   }
@@ -140,7 +140,7 @@ async function joinRoom(){
       p_player_name:name
     });
     if(error) throw error;
-    msg.textContent="Joined successfully! Room: "+code.toUpperCase();
+   await showWaitingRoom();
   }catch(error){
     msg.textContent=error.message;
   }
