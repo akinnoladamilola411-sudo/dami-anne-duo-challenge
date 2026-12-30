@@ -34,6 +34,20 @@ input{width:100%;padding:14px;border:2px solid #eaddeb;border-radius:12px;font:i
   <h1>DAMI ❤️ ANNE<br>THE DUO CHALLENGE</h1>
   <p class="sub">Play together on two different phones!</p>
 
+  <label for="playerName">Your name</label>
+  <input id="playerName" placeholder="Enter your name">
+
+  <button onclick="createRoom()">Create a room</button>
+
+  <p>OR</p>
+
+  <label for="roomCode">Enter room code</label>
+  <input id="roomCode" placeholder="6-character code">
+
+  <button onclick="joinRoom()">Join a room</button>
+
+  <p id="roomMessage" class="small"></p>
+</section>
 <section id="game" class="card hidden">
 <div class="score"><span id="score1">Dami: 0</span><span id="round">Round 1 / 10</span><span id="score2">Anne: 0</span></div>
 <p class="badge" id="turnBadge">Dami's turn</p>
