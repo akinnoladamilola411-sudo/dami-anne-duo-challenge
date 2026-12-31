@@ -1,46 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAMI ❤️ ANNE: THE DUO CHALLENGE</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://gdzmemucvqajzzpqypss.supabase.co";
-const SUPABASE_KEY = "sb_publishable_fU0KPGfNBM4NYdcBFbhoJw_wqzFJ4di";
 
-let supabaseClient;
-window.addEventListener("load", () => {
-  console.log("Supabase library:", window.supabase);
- if (!window.supabase) {
-    console.error("Supabase library failed to load");
-    return;
-  }
-supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-});
-</script>
-  <style>
-:root{--ink:#251b35;--pink:#ff5b91;--purple:#7657d5;--paper:#fff9fc}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(145deg,#ffe0ec,#e9e1ff);color:var(--ink);min-height:100vh;padding:20px}
-main{max-width:650px;margin:0 auto}.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 35px #56366c20;margin:14px 0}
-h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.05;margin:8px 0 12px}h2{margin-top:0}.sub{color:#655b70}
-.badge{display:inline-block;background:#ffe7f0;color:#a72d5b;padding:7px 12px;border-radius:99px;font-weight:700;font-size:.82rem}
-button{border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer;background:var(--purple);color:white;width:100%;margin-top:10px}
-button.alt{background:#f1edff;color:#49358f}button.choice{background:#fff4f8;color:#49283a;border:2px solid #f5c8d9;text-align:left}
-button:disabled{opacity:.5;cursor:not-allowed}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input{width:100%;padding:14px;border:2px solid #eaddeb;border-radius:12px;font:inherit;margin:6px 0 12px}
-.score{display:flex;justify-content:space-between;gap:10px;background:#faf6ff;border-radius:14px;padding:12px;font-weight:750}
-.small{font-size:.9rem;color:#71677a}.hidden{display:none}.center{text-align:center}.big{font-size:2.5rem}
+<style>
+:root {
+  --pink: #ff5b91;
+  --purple: #7657d5;
+  --ink: #251b35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(145deg,#ffe0ec,#e9e1ff);
+  color: var(--ink);
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  margin: 14px 0;
+  box-shadow: 0 12px 35px #56366c20;
+}
+
+.center {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(1.8rem,7vw,3rem);
+  line-height: 1.1;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffe7f0;
+  color: #a72d5b;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-weight: bold;
+}
+
+.sub {
+  color: #655b70;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--purple);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.alt {
+  background: #f1edff;
+  color: #49358f;
+}
+
+button.choice {
+  background: #fff4f8;
+  color: #49283a;
+  border: 2px solid #f5c8d9;
+  text-align: left;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #eaddeb;
+  border-radius: 12px;
+  font: inherit;
+  margin: 8px 0 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+.small {
+  font-size: .9rem;
+  color: #71677a;
+  white-space: pre-line;
+}
+
+.score {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #faf6ff;
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: bold;
+}
+
+.big {
+  font-size: 2.5rem;
+}
 </style>
 </head>
-<body><main>
- <h1>TEST PAGE IS WORKING</h1> 
+
+<body>
+<main>
+
 <section id="home" class="card center">
   <div class="badge">ONLINE MULTIPLAYER</div>
+
   <h1>DAMI ❤️ ANNE<br>THE DUO CHALLENGE</h1>
+
   <p class="sub">Play together on two different phones!</p>
 
   <label for="playerName">Your name</label>
@@ -57,26 +148,59 @@ input{width:100%;padding:14px;border:2px solid #eaddeb;border-radius:12px;font:i
 
   <p id="roomMessage" class="small"></p>
 </section>
+
 <section id="game" class="card hidden">
-<div class="score"><span id="score1">Dami: 0</span><span id="round">Round 1 / 10</span><span id="score2">Anne: 0</span></div>
-<p class="badge" id="turnBadge">Dami's turn</p>
-<h2 id="question"></h2>
-<p class="sub" id="instruction"></p>
-<div id="choices"></div>
-<button class="alt" id="next" onclick="nextTurn()" disabled>Lock answer & pass phone</button>
+  <div class="score">
+    <span id="score1">Dami: 0</span>
+    <span id="round">Round 1 / 10</span>
+    <span id="score2">Anne: 0</span>
+  </div>
+
+  <p class="badge" id="turnBadge"></p>
+  <h2 id="question"></h2>
+  <p id="instruction" class="sub"></p>
+
+  <div id="choices"></div>
+
+  <button class="alt" id="next" onclick="nextTurn()" disabled>
+    Lock answer & pass phone
+  </button>
 </section>
-<section id="reveal" class="card hidden center">
-<div class="big">💞</div><h2>Answer reveal!</h2>
-<p id="answers"></p><h2 id="result"></h2>
-<button onclick="nextRound()">Next round</button>
+
+<section id="reveal" class="card center hidden">
+  <div class="big">💞</div>
+  <h2>Answer reveal!</h2>
+  <p id="answers"></p>
+  <h2 id="result"></h2>
+  <button onclick="nextRound()">Next round</button>
 </section>
-<section id="finish" class="card hidden center">
-<div class="big">🏆</div><h1>Challenge complete!</h1><h2 id="winner"></h2><p id="finalScore"></p>
-<button onclick="location.reload()">Play again</button>
+
+<section id="finish" class="card center hidden">
+  <div class="big">🏆</div>
+  <h1>Challenge complete!</h1>
+  <h2 id="winner"></h2>
+  <p id="finalScore"></p>
+  <button onclick="location.reload()">Play again</button>
 </section>
+
 </main>
+
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const rounds=[
+
+// PUT YOUR REAL SUPABASE DETAILS HERE
+const SUPABASE_URL = "https://gdzmemucvqajzzpqypss.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fU0KPGfNBM4NYdcBFbhoJw_wqzFJ4di";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// GAME QUESTIONS
+
+const rounds = [
 ["Pick your perfect hangout:",["Movie night 🍿","Arcade games 🕹️","A walk and a chat 🌳","Food adventure 🍕"]],
 ["Choose a superpower:",["Teleportation ✨","Read minds 🧠","Talk to animals 🐾","Time pause ⏳"]],
 ["Best kind of surprise:",["A thoughtful note 💌","A funny meme 😂","A favourite snack 🍫","A spontaneous outing 🎉"]],
@@ -88,81 +212,243 @@ const rounds=[
 ["What makes a great duo?",["Trust 🤝","Laughter 😂","Teamwork 🧩","Kindness 💗"]],
 ["Choose your victory celebration:",["Victory dance 🕺","Funny selfie 📷","Secret handshake 🤜🤛","Champion playlist 🎶"]]
 ];
-let a="",b="",i=0,turn=0,answers=[],scores=[0,0],names=["Dami","Anne"];
-const $=id=>document.getElementById(id);
+
+const $ = id => document.getElementById(id);
+
+let a = "";
+let b = "";
+let i = 0;
+let turn = 0;
+let answers = [];
+let scores = [0,0];
+let names = ["Dami","Anne"];
 let roomCheckTimer;
 
-async function showWaitingRoom(){
-  const msg=$("roomMessage");
+function show(id) {
+  ["home","game","reveal","finish"].forEach(section => {
+    $(section).classList.toggle("hidden", section !== id);
+  });
+}
 
-  async function checkRoom(){
-    const {data,error}=await supabaseClient.rpc("get_my_room");
+async function getSignedIn() {
+  const {data,error} = await supabaseClient.auth.getSession();
 
-    if(error){
-      msg.textContent=error.message;
+  if (error) throw error;
+
+  if (!data.session) {
+    const {error} = await supabaseClient.auth.signInAnonymously();
+
+    if (error) throw error;
+  }
+}
+
+async function createRoom() {
+  const msg = $("roomMessage");
+
+  try {
+    msg.textContent = "Creating room...";
+
+    await getSignedIn();
+
+    const name = $("playerName").value.trim() || "Dami";
+
+    const {error} = await supabaseClient.rpc(
+      "create_game_room",
+      {p_player_name:name}
+    );
+
+    if (error) throw error;
+
+    await showWaitingRoom();
+
+  } catch (error) {
+    msg.textContent = error.message;
+  }
+}
+
+async function joinRoom() {
+  const msg = $("roomMessage");
+
+  try {
+    msg.textContent = "Joining room...";
+
+    await getSignedIn();
+
+    const name = $("playerName").value.trim() || "Anne";
+    const code = $("roomCode").value.trim().toUpperCase();
+
+    if (!code) {
+      throw new Error("Please enter a room code.");
+    }
+
+    const {error} = await supabaseClient.rpc(
+      "join_game_room",
+      {
+        p_room_code:code,
+        p_player_name:name
+      }
+    );
+
+    if (error) throw error;
+
+    await showWaitingRoom();
+
+  } catch (error) {
+    msg.textContent = error.message;
+  }
+}
+
+async function showWaitingRoom() {
+  const msg = $("roomMessage");
+
+  async function checkRoom() {
+    const {data,error} = await supabaseClient.rpc("get_my_room");
+
+    if (error) {
+      msg.textContent = error.message;
       return;
     }
 
-    const players=data.players||[];
+    const players = data.players || [];
 
-    msg.textContent="ROOM: "+data.room_code+
-      "\nPlayers connected: "+players.join(" and ")+
-      "\n"+(players.length===2?"Both players are ready!":"Waiting for the second player...");
+    msg.textContent =
+      "ROOM: " + data.room_code +
+      "\nPlayers connected: " + players.join(" and ") +
+      "\n" +
+      (players.length === 2
+        ? "Both players are ready!"
+        : "Waiting for the second player...");
   }
 
   await checkRoom();
+
   clearInterval(roomCheckTimer);
-  roomCheckTimer=setInterval(checkRoom,3000);
-}
-  async function getSignedIn(){
-  const {data,error}=await supabaseClient.auth.getSession();
-  if(error) throw error;
-  if(!data.session){
-    const {error}=await supabaseClient.auth.signInAnonymously();
-    if(error) throw error;
-  }
+
+  roomCheckTimer = setInterval(checkRoom,3000);
 }
 
-async function createRoom(){
-  const msg=$("roomMessage");
-  try{
-    msg.textContent="Creating room...";
-    await getSignedIn();
-    const name=$("playerName").value.trim()||"Dami";
-    const {data,error}=await supabaseClient.rpc("create_game_room",{p_player_name:name});
-    if(error) throw error;
-await showWaitingRoom();
-  }catch(error){
-    msg.textContent=error.message;
-  }
+// GAME FUNCTIONS
+
+function start() {
+  show("game");
+  render();
 }
 
-async function joinRoom(){
-  const msg=$("roomMessage");
-  try{
-    msg.textContent="Joining room...";
-    await getSignedIn();
-    const name=$("playerName").value.trim()||"Anne";
-    const code=$("roomCode").value.trim();
-    const {data,error}=await supabaseClient.rpc("join_game_room",{
-      p_room_code:code,
-      p_player_name:name
+function render() {
+  $("score1").textContent = names[0] + ": " + scores[0];
+  $("score2").textContent = names[1] + ": " + scores[1];
+
+  $("round").textContent =
+    `Round ${i+1} / ${rounds.length}`;
+
+  $("question").textContent = rounds[i][0];
+
+  $("turnBadge").textContent = names[turn] + "'s turn";
+
+  $("instruction").textContent =
+    "Choose one answer. Your choice stays hidden until both players have picked.";
+
+  $("choices").innerHTML = "";
+
+  rounds[i][1].forEach((value,n) => {
+    const btn = document.createElement("button");
+
+    btn.className = "choice";
+    btn.textContent = value;
+    btn.onclick = () => pick(n);
+
+    $("choices").append(btn);
+  });
+
+  $("next").disabled = true;
+  $("next").textContent = "Lock answer & pass phone";
+}
+
+function pick(n) {
+  answers[turn] = n;
+
+  [...$("choices").children].forEach((btn,k) => {
+    btn.disabled = true;
+
+    if (k === n) {
+      btn.textContent = "✓ Answer locked";
+    }
+  });
+
+  $("next").disabled = false;
+}
+
+function nextTurn() {
+  if (turn === 0) {
+    turn = 1;
+
+    $("turnBadge").textContent = names[1] + "'s turn";
+
+    $("instruction").textContent =
+      "Pass the phone to " + names[1] +
+      ". Choose without looking at the previous answer.";
+
+    $("choices").innerHTML = "";
+
+    rounds[i][1].forEach((value,n) => {
+      const btn = document.createElement("button");
+
+      btn.className = "choice";
+      btn.textContent = value;
+      btn.onclick = () => pick(n);
+
+      $("choices").append(btn);
     });
-    if(error) throw error;
-   await showWaitingRoom();
-  }catch(error){
-    msg.textContent=error.message;
+
+    $("next").disabled = true;
+
+  } else {
+    if (answers[0] === answers[1]) {
+      scores[0] += 2;
+      scores[1] += 2;
+    }
+
+    $("answers").textContent =
+      names[0] + ": " + rounds[i][1][answers[0]] +
+      " · " +
+      names[1] + ": " + rounds[i][1][answers[1]];
+
+    $("result").textContent =
+      answers[0] === answers[1]
+        ? "Perfect match! +2 points each 💖"
+        : "Different picks! Keep discovering each other 😄";
+
+    show("reveal");
   }
 }
-  function show(id){["home","game","reveal","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function start(){names=[$("p1").value.trim()||"Dami",$("p2").value.trim()||"Anne"];show("game");render()}
-function render(){
-$("score1").textContent=names[0]+": "+scores[0];$("score2").textContent=names[1]+": "+scores[1];$("round").textContent=`Round ${i+1} / ${rounds.length}`;
-$("question").textContent=rounds[i][0];$("turnBadge").textContent=names[turn]+"'s turn";$("instruction").textContent="Choose one answer. Your choice stays hidden until both players have picked.";
-$("choices").innerHTML="";rounds[i][1].forEach((v,n)=>{let btn=document.createElement("button");btn.className="choice";btn.textContent=v;btn.onclick=()=>pick(n);$("choices").append(btn)});
-$("next").disabled=true;$("next").textContent="Lock answer & pass phone";
+
+function nextRound() {
+  i++;
+
+  if (i >= rounds.length) {
+    $("winner").textContent =
+      scores[0] === scores[1]
+        ? "It's a tie! You're an unstoppable duo!"
+        : (scores[0] > scores[1] ? names[0] : names[1]) +
+          " is the champion!";
+
+    $("finalScore").textContent =
+      names[0] + ": " + scores[0] +
+      " points · " +
+      names[1] + ": " + scores[1] + " points";
+
+    show("finish");
+
+  } else {
+    turn = 0;
+    answers = [];
+
+    show("game");
+    render();
+  }
 }
-function pick(n){answers[turn]=n;[...$("choices").children].forEach((x,k)=>{x.disabled=true;if(k===n)x.textContent="✓ Answer locked";});$("next").disabled=false}
-function nextTurn(){if(turn===0){turn=1;$("turnBadge").textContent=names[1]+"'s turn";$("instruction").textContent="Pass the phone to "+names[1]+". Choose without looking at the previous answer."; $("choices").innerHTML="";rounds[i][1].forEach((v,n)=>{let btn=document.createElement("button");btn.className="choice";btn.textContent=v;btn.onclick=()=>pick(n);$("choices").append(btn)});$("next").disabled=true}else{if(answers[0]===answers[1]){scores[0]+=2;scores[1]+=2} $("answers").textContent=names[0]+": "+rounds[i][1][answers[0]]+" · "+names[1]+": "+rounds[i][1][answers[1]];$("result").textContent=answers[0]===answers[1]?"Perfect match! +2 points each 💖":"Different picks! Keep discovering each other 😄";show("reveal")}}
-function nextRound(){i++;if(i>=rounds.length){$("winner").textContent=scores[0]===scores[1]?"It's a tie! You're an unstoppable duo!":(scores[0]>scores[1]?names[0]:names[1])+" is the champion!";$("finalScore").textContent=names[0]+": "+scores[0]+" points · "+names[1]+": "+scores[1]+" points";show("finish")}else{turn=0;answers=[];show("game");render()}}
-</script></body></html>
+
+</script>
+
+</body>
+</html>
