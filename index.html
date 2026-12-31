@@ -9,11 +9,18 @@
 const SUPABASE_URL = "https://gdzmemucvqajzzpqypss.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fU0KPGfNBM4NYdcBFbhoJw_wqzFJ4di";
 
-console.log("Supabase library:", window.supabase);
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let supabaseClient;
+window.addEventListener("load", () => {
+  console.log("Supabase library:", window.supabase);
+ if (!window.supabase) {
+    console.error("Supabase library failed to load");
+    return;
+  }
+supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+});
 </script>
   <style>
 :root{--ink:#251b35;--pink:#ff5b91;--purple:#7657d5;--paper:#fff9fc}
