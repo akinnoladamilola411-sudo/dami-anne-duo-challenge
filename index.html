@@ -145,12 +145,43 @@ let questionLoaded = false;
 let submitted = false;
 let poller = null;
 let playerName = "";
+async function quitGame(){
+  const confirmed = confirm("Are you sure you want to quit? Both players will leave the room.");
 
+  if(!confirmed) return;
+
+  try{
+    await rpc("quit_game");
+
+    clearInterval(poller);
+    poller = null;
+
+    localStorage.removeItem("duo_room");
+    localStorage.removeItem("duo_host");
+
+    roomCode = "";
+    isHost = false;
+    submitted = false;
+    currentQuestion = 0;
+
+    show("home");
+    message("You have left the game. You can create or join another room.");
+
+  }catch(e){
+    message("Could not quit: " + e.message);
+  }
+}
 function show(id){
   ["home","waiting","game","finished"].forEach(x=>{
     document.getElementById(x).classList.add("hidden");
   });
+
   document.getElementById(id).classList.remove("hidden");
+
+  document.getElementById("quitBtn").classList.toggle(
+    "hidden",
+    id==="home" || id==="finished"
+  );
 }
 
 function message(text){
@@ -221,19 +252,30 @@ async function checkWaiting(){
   try{
     const state=await rpc("get_game_state");
     if(state.status==="in_progress"){
-      clearInterval(poller);
-      show("game");
-      refreshGame();
-    }
-  }catch(e){}
+  clearInterval(poller);
+  show("game");
+  refreshGame();
+  poller = setInterval(refreshGame,2500);
+}
+   }catch(e){
+    clearInterval(poller);
+    poller = null;
+    localStorage.removeItem("duo_room");
+    localStorage.removeItem("duo_host");
+    roomCode = "";
+    isHost = false;
+    show("home");
+    message("The other player has left the room. You can create or join another room.");
+  }
 }
 
 async function startGame(){
   try{
     await rpc("start_game");
     clearInterval(poller);
-    show("game");
-    refreshGame();
+show("game");
+refreshGame();
+poller = setInterval(refreshGame,2500);
   }catch(e){message(e.message)}
 }
 
@@ -279,10 +321,31 @@ async function refreshGame(){
       document.getElementById("gameMessage").textContent=
         "Answer submitted! Waiting for the other player...";
     }
+}catch(e){
+  const err = e.message.toLowerCase();
 
-  }catch(e){
-    document.getElementById("gameMessage").textContent=e.message;
+  if(
+    err.includes("not in a game") ||
+    err.includes("player not found") ||
+    err.includes("no active room")
+  ){
+    clearInterval(poller);
+    poller = null;
+
+    localStorage.removeItem("duo_room");
+    localStorage.removeItem("duo_host");
+
+    roomCode = "";
+    isHost = false;
+    submitted = false;
+
+    show("home");
+    message("The game has ended. You can join or create another room.");
+    return;
   }
+
+  document.getElementById("gameMessage").textContent = e.message;
+}
 }
 
 async function loadQuestion(){
@@ -388,4 +451,7 @@ async function beginPolling(){
 beginPolling();
 </script>
 </body>
+<button id="quitBtn" class="hidden" onclick="quitGame()">
+  QUIT GAME
+</button>  
 </html>
